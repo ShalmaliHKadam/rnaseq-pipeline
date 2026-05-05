@@ -1,0 +1,43 @@
+# ============================================================
+# RNA-seq Differential Expression Pipeline Configuration
+# Dataset: Airway smooth muscle cells (Himes et al., 2014)
+# GEO Accession: GSE52778
+# ============================================================
+
+# Sample sheet location (TSV with columns: sample_id, condition, fq1, fq2)
+samples: "samples.tsv"
+
+# Reference genome (GRCh38 / hg38 — we use a chromosome subset for speed)
+reference:
+  genome: "resources/genome.fa"
+  annotation: "resources/genes.gtf"
+  hisat2_index: "resources/genome"    # prefix for HISAT2 index files
+
+# Trimmomatic parameters
+trimmomatic:
+  adapters: "TruSeq3-PE-2.fa"        # Illumina TruSeq adapters
+  leading: 3                           # Cut bases from start if below quality
+  trailing: 3                          # Cut bases from end if below quality
+  slidingwindow: "4:20"               # Window size:required quality
+  minlen: 36                           # Drop reads shorter than this
+
+# HISAT2 alignment parameters
+hisat2:
+  threads: 4                           # Adjust based on your Mac's cores
+  extra: "--dta"                       # Downstream transcriptome assembly mode
+
+# featureCounts parameters
+featurecounts:
+  threads: 4
+  strand: 2                            # 0=unstranded, 1=stranded, 2=reversely stranded
+  feature_type: "exon"
+  attribute: "gene_id"
+
+# DESeq2 parameters
+deseq2:
+  contrast:
+    - "condition"                      # Column in samples.tsv to compare
+    - "treated"                        # Numerator (what we're interested in)
+    - "untreated"                      # Denominator (baseline)
+  alpha: 0.05                          # FDR significance threshold
+  lfc_threshold: 1.0                   # Log2 fold-change cutoff for plots

@@ -1,0 +1,26 @@
+name: rnaseq-pipeline
+channels:
+  - bioconda
+  - conda-forge
+dependencies:
+  # Workflow engine
+  - snakemake>=8.0
+  # QC tools
+  - fastqc
+  - trimmomatic
+  # Alignment
+  - hisat2
+  - samtools
+  # Quantification
+  - subread                # contains featureCounts
+  # R + DESeq2
+  - r-base>=4.0
+  - bioconductor-deseq2
+  - r-ggplot2
+  - r-pheatmap
+  - r-ggrepel
+  - r-dplyr
+  # Utilities
+  - sra-tools              # for downloading from SRA
+  - pigz                   # parallel gzip for speed
+  - multiqc                # aggregate QC reports

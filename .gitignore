@@ -1,0 +1,36 @@
+# Raw data (too large for GitHub — document download in README)
+data/*.fastq.gz
+
+# Reference genome + index (too large — document download in README)
+resources/genome.fa
+resources/genome.fa.fai
+resources/genome.*.ht2
+resources/genes.gtf
+
+# Intermediate results (reproducible from pipeline)
+results/fastqc/
+results/trimmed/
+results/aligned/
+results/counts/
+results/multiqc/
+
+# Keep final results
+!results/diffexp/
+
+# Logs
+logs/
+
+# Snakemake working files
+.snakemake/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
+
+# R
+.Rhistory
+.RData
